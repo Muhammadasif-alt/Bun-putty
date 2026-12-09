@@ -18,6 +18,7 @@ export default async function CategoryPage({ params }) {
   const [title, accent, photo, menuIndex, subtitle] = categories[category];
   const image = `/images/ChatGPT Image Dec 9, 2026, ${photo} PM.png`;
   const combo = menuIndex !== 3;
+  const featuredLayout = category === 'chicken-veggie';
   const items = menu[menuIndex][1].map(([name, price]) => [name === 'Classic' ? 'Classic Burger' : name, price]);
 
   return (
@@ -40,11 +41,13 @@ export default async function CategoryPage({ params }) {
         <h1 className="text-center text-4xl font-black italic sm:text-6xl xl:text-7xl">{title} <span className="text-[#b1f000]">{accent}</span></h1>
         <span aria-hidden="true" className="hidden h-0.5 bg-[#b1f000] lg:block" />
       </div>
-      <div className={`grid items-start gap-3 ${combo ? 'lg:grid-cols-[0.8fr_1.2fr]' : 'lg:grid-cols-[minmax(0,.86fr)_minmax(0,1.14fr)]'}`}>
-        <div className={`relative mx-auto aspect-[3/2] w-full ${combo ? 'max-w-[600px]' : 'max-w-[690px] lg:scale-[1.06]'}`}>
-          <Image src={image} alt="" fill priority sizes="(max-width: 1023px) 90vw, 42vw" className="object-contain" />
-        </div>
-        <CategoryItems items={items} image={image} combo={combo} sides={menu[2][1]} />
+      <div className={`grid items-start gap-3 ${featuredLayout ? '' : combo ? 'lg:grid-cols-[0.8fr_1.2fr]' : 'lg:grid-cols-[minmax(0,.86fr)_minmax(0,1.14fr)]'}`}>
+        {!featuredLayout && (
+          <div className={`relative mx-auto aspect-[3/2] w-full ${combo ? 'max-w-[600px]' : 'max-w-[690px] lg:scale-[1.06]'}`}>
+            <Image src={image} alt="" fill priority sizes="(max-width: 1023px) 90vw, 42vw" className="object-contain" />
+          </div>
+        )}
+        <CategoryItems items={items} image={image} combo={combo} sides={menu[2][1]} featuredLayout={featuredLayout} />
       </div>
       {combo && <p className="mt-8 rounded-2xl bg-[#b1f000] p-5 text-center text-xl font-black text-black sm:text-3xl">Buy any burger + side and get a FREE drink.</p>}
       {!combo && (
