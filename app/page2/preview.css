@@ -19,6 +19,7 @@
 .bun-preview p, .bun-preview address { line-height: 1.55; }
 .bun-preview [id] { scroll-margin-top: 1.25rem; }
 
+.bun-preview .preview-navbar { background: #fff; border-bottom: 1px solid var(--preview-line); }
 .bun-preview .preview-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1.35rem; }
 .bun-preview .preview-brand { font-size: clamp(1.45rem, 2.8vw, 2rem); line-height: 1; font-weight: 800; letter-spacing: -.055em; white-space: nowrap; }
 .bun-preview .preview-brand span { color: var(--preview-green); }
