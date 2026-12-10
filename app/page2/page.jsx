@@ -1,17 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Favorites from '../Favorites';
 import { directionsUrl } from '../LocationMap';
 import Reviews from '../Reviews';
 import chefPhoto from '../../public/images/about-chef.png';
 import PreviewHero from './PreviewHero';
-import { CategoryLinks, PreviewCard, previewCategories } from './catalog';
-
-const favorites = [
-  [0, 2],
-  [1, 0],
-  [2, 2],
-  [3, 0],
-];
+import { CategoryLinks, previewCategories } from './catalog';
 
 const dealPhotos = ['07_37_18', '07_37_10', '07_37_24'];
 
@@ -19,19 +13,7 @@ export default function PreviewHome() {
   return (
     <main>
       <PreviewHero />
-      <section className="preview-section preview-wrap" aria-labelledby="popular-title">
-        <div className="preview-section-head">
-          <h2 id="popular-title">Popular <em>picks.</em></h2>
-          <Link href="/page2/menu" className="preview-text-link">View full menu →</Link>
-        </div>
-        <div className="preview-grid">
-          {favorites.map(([category, index]) => {
-            const [, slug, entries] = previewCategories[category];
-            const [name, price] = entries[index];
-            return <PreviewCard key={name} name={name} price={price}><Link href={`/page2/menu#${slug}`}>View category →</Link></PreviewCard>;
-          })}
-        </div>
-      </section>
+      <Favorites light />
       <section id="deals" className="preview-section preview-wrap" aria-labelledby="preview-deals-title">
         <div className="preview-section-head">
           <h2 id="preview-deals-title">Build your <em>deal.</em></h2>

@@ -47,6 +47,11 @@
 
 .bun-preview .preview-section { padding-block: clamp(1.8rem, 4.5vw, 3.5rem); }
 .bun-preview .preview-section-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .9rem; margin-bottom: 1.5rem; }
+.bun-preview .preview-favorites h2, .bun-preview .preview-favorites .favorites-copy { color: var(--preview-ink); }
+.bun-preview .preview-favorites h2 span { color: var(--preview-green); }
+.bun-preview .preview-favorites article { border-color: var(--preview-line); background: #fff; box-shadow: 0 .5rem 1.4rem #1d30110b; }
+.bun-preview .preview-favorites .favorites-photo { background: radial-gradient(ellipse at 50% 65%, #edf4db, #fff 76%); }
+.bun-preview .preview-favorites .favorites-copy p { color: #40513c; }
 .bun-preview .preview-text-link { display: inline-flex; color: var(--preview-green); font-weight: 800; }
 .bun-preview .preview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.65rem, 2vw, 1.3rem); }
 .bun-preview .preview-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--preview-line); border-radius: 1.1rem; background: #fff; box-shadow: 0 .5rem 1.4rem #1d301108; }
