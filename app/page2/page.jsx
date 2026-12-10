@@ -13,6 +13,8 @@ const favorites = [
   [3, 0],
 ];
 
+const dealPhotos = ['07_37_18', '07_37_10', '07_37_24'];
+
 export default function PreviewHome() {
   return (
     <main>
@@ -28,6 +30,25 @@ export default function PreviewHome() {
             const [name, price] = entries[index];
             return <PreviewCard key={name} name={name} price={price}><Link href={`/page2/menu#${slug}`}>View category →</Link></PreviewCard>;
           })}
+        </div>
+      </section>
+      <section id="deals" className="preview-section preview-wrap" aria-labelledby="preview-deals-title">
+        <div className="preview-section-head">
+          <h2 id="preview-deals-title">Build your <em>deal.</em></h2>
+          <p>Free drink with any burger and side.</p>
+        </div>
+        <div className="preview-deal-grid">
+          {previewCategories.slice(0, 3).map(([title, slug], index) => (
+            <Link key={slug} href={`/menu/${slug}?from=page2`} className="preview-deal-card" aria-label={`View ${title} deal`}>
+              <div className="preview-deal-photo">
+                <Image src={`/images/ChatGPT Image Dec 9, 2026, ${dealPhotos[index]} PM.png`} alt="" fill sizes="(max-width: 540px) 90vw, 33vw" />
+              </div>
+              <div className="preview-deal-copy">
+                <h3>{title}</h3>
+                <span className="preview-button">View Deal <span aria-hidden="true">→</span></span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
       <section id="about" className="preview-about-section" aria-labelledby="preview-about-title">
