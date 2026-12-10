@@ -107,3 +107,15 @@
   .bun-preview .preview-deal-grid { grid-template-columns: minmax(0, 1fr); }
   .bun-preview .preview-button { padding-inline: .9rem; }
 }
+
+.bun-preview .preview-deal-page { padding-block: 2rem 3rem; }
+.bun-preview .preview-deal-heading { margin-block: 1rem 1.4rem; text-align: center; }
+.bun-preview .preview-deal-heading h1 { font-size: clamp(2.7rem, 6vw, 5.3rem); }
+.bun-preview .preview-deal-page .deal-photo-panel { background: radial-gradient(ellipse at center, #eaf5c9, #f1f5e7 74%); padding-block: 1.25rem; }
+.bun-preview .preview-deal-page :is(.deal-options-panel,.deal-extras,.deal-total,.deal-cart) { border-color: var(--preview-line); background: #fff; box-shadow: 0 .45rem 1.35rem #1d301109; }
+.bun-preview .preview-deal-page .deal-total { background: #f1f8e8; }
+.bun-preview .preview-deal-page .deal-option:hover { background: #f3f7eb; }
+.bun-preview .preview-deal-page .deal-option:has(:checked) { background: #e2f2c8; }
+.bun-preview .preview-deal-page input { accent-color: var(--preview-green); }
+.bun-preview .preview-deal-page :is(figcaption,.deal-extras summary span,.deal-cart p,.deal-total p) { color: var(--preview-ink); }
+.bun-preview .preview-deal-page :is(.deal-green-text,.deal-cart button) { color: var(--preview-green); }

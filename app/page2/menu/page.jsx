@@ -1,4 +1,5 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
+import { itemSlug } from '../../menu/catalog';
 import { CategoryLinks, PreviewCard, previewCategories } from '../catalog';
 
 export const metadata = { title: 'Page 2 Menu' };
@@ -13,11 +14,11 @@ export default function PreviewMenu() {
         <p>Get a free drink with any burger and side.</p>
       </header>
       <CategoryLinks className="preview-pills" local />
-      {previewCategories.map(([label, slug, items]) => (
+      {previewCategories.map(([label, slug, items], index) => (
         <section key={slug} id={slug} className="preview-catalog-section" aria-labelledby={`preview-${slug}-title`}>
           <h2 id={`preview-${slug}-title`}>{label}</h2>
           <div className="preview-grid">
-            {items.map(([name, price]) => <PreviewCard key={name} name={name} price={price} category={slug} />)}
+            {items.map(([name, price]) => <PreviewCard key={name} name={name} price={price} category={slug}>{index < 3 && <Link href={`/page2/deals/${slug}?item=${itemSlug(name)}`}>View Deal →</Link>}</PreviewCard>)}
           </div>
         </section>
       ))}

@@ -39,7 +39,7 @@ export default function PreviewHome() {
         </div>
         <div className="preview-deal-grid">
           {previewCategories.slice(0, 3).map(([title, slug], index) => (
-            <Link key={slug} href={`/menu/${slug}?from=page2`} className="preview-deal-card" aria-label={`View ${title} deal`}>
+            <Link key={slug} href={`/page2/deals/${slug}`} className="preview-deal-card" aria-label={`View ${title} deal`}>
               <div className="preview-deal-photo">
                 <Image src={`/images/ChatGPT Image Dec 9, 2026, ${dealPhotos[index]} PM.png`} alt="" fill sizes="(max-width: 540px) 90vw, 33vw" />
               </div>

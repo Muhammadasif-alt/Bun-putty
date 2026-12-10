@@ -13,7 +13,7 @@ const categories = {
 
 export default async function CategoryPage({ params, searchParams }) {
   const { category } = await params;
-  const { item, from } = await searchParams;
+  const { item } = await searchParams;
   if (!Object.hasOwn(categories, category)) notFound();
 
   const [title, photo, menuIndex] = categories[category];
@@ -29,8 +29,8 @@ export default async function CategoryPage({ params, searchParams }) {
     <main className="min-h-screen bg-[#0b0b0b] px-4 py-6 text-white sm:px-8 sm:py-9">
       <div className="mx-auto max-w-[1440px]">
         <header className="relative grid gap-3 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
-          <Link href={from === 'page2' ? '/page2#deals' : `/menu#${category}`} className="inline-flex min-h-11 items-center gap-3 justify-self-start text-lg font-bold hover:text-[#c6f500]">
-            <span aria-hidden="true" className="text-3xl text-[#c6f500]">←</span> {from === 'page2' ? 'Back to Deals' : 'Back to Full Menu'}
+          <Link href={`/menu#${category}`} className="inline-flex min-h-11 items-center gap-3 justify-self-start text-lg font-bold hover:text-[#c6f500]">
+            <span aria-hidden="true" className="text-3xl text-[#c6f500]">←</span> Back to Full Menu
           </Link>
           <div className="text-center">
             <h1 className="text-4xl leading-none font-black tracking-tight italic sm:text-6xl">

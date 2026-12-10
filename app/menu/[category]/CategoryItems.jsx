@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Image from 'next/image';
 import { useState } from 'react';
@@ -7,8 +7,8 @@ import { itemPhoto } from '../catalog';
 const addons = [['Extra Cheese', 100], ['Grilled Onions', 70]];
 const cents = price => price ? Math.round(Number(price.slice(1)) * 100) : 0;
 const money = amount => '$' + (amount / 100).toFixed(2);
-const panel = 'min-w-0 rounded-2xl border border-neutral-700 bg-[#191a14] p-4 sm:p-5';
-const row = 'flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 font-semibold hover:bg-white/5 has-checked:bg-[#353e14]';
+const panel = 'deal-options-panel min-w-0 rounded-2xl border border-neutral-700 bg-[#191a14] p-4 sm:p-5';
+const row = 'deal-option flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 font-semibold hover:bg-white/5 has-checked:bg-[#353e14]';
 
 export default function CategoryItems({ items, categoryImage, combo, sides, initialItem }) {
   const [selected, setSelected] = useState(initialItem);
@@ -34,7 +34,7 @@ export default function CategoryItems({ items, categoryImage, combo, sides, init
 
   return (
     <>
-      <div className="my-5 grid items-center gap-4 rounded-3xl bg-[radial-gradient(ellipse_at_center,#553215_0%,transparent_70%)] px-4 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,.48fr)]">
+      <div className="deal-photo-panel my-5 grid items-center gap-4 rounded-3xl bg-[radial-gradient(ellipse_at_center,#553215_0%,transparent_70%)] px-4 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,.48fr)]">
         <figure className="min-w-0">
           <div className={`mx-auto grid max-w-[780px] items-center gap-2 sm:gap-4 ${sideImage || drinkImage ? 'grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)]' : ''}`}>
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#141310]">
@@ -88,7 +88,7 @@ export default function CategoryItems({ items, categoryImage, combo, sides, init
           )}
         </div>
         {customizable && (
-          <details className="mt-4 rounded-2xl border border-neutral-700 bg-[#151515] px-4 py-3">
+          <details className="deal-extras mt-4 rounded-2xl border border-neutral-700 bg-[#151515] px-4 py-3">
             <summary className="cursor-pointer font-bold">{combo ? 'Style and extras' : 'Extras'} <span className="font-normal text-neutral-300">(optional)</span></summary>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {combo && <fieldset className="min-w-0 border-0"><legend className="font-bold">Style</legend>
@@ -106,8 +106,8 @@ export default function CategoryItems({ items, categoryImage, combo, sides, init
             </div>
           </details>
         )}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#c6f500] bg-[#151710] p-4 sm:px-6">
-          {freeDrink && <p className="font-black text-[#c6f500] sm:text-2xl">Free drink included</p>}
+        <div className="deal-total mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#c6f500] bg-[#151710] p-4 sm:px-6">
+          {freeDrink && <p className="deal-green-text font-black text-[#c6f500] sm:text-2xl">Free drink included</p>}
           <div aria-live="polite">
             <p className="text-sm text-neutral-300">Total before tax</p>
             <p className="text-3xl leading-tight font-black tabular-nums sm:text-4xl">{money(total)}</p>
@@ -118,7 +118,7 @@ export default function CategoryItems({ items, categoryImage, combo, sides, init
 
       <p role="status" className="sr-only">{cart.length} items in cart</p>
       {cart.length > 0 && (
-        <section className="mt-5 rounded-2xl border border-neutral-700 bg-[#151515] p-4" aria-label="Cart">
+        <section className="deal-cart mt-5 rounded-2xl border border-neutral-700 bg-[#151515] p-4" aria-label="Cart">
           <h2 className="text-xl font-black">Cart · {cart.length} {cart.length === 1 ? 'item' : 'items'}</h2>
           {cart.map(({ name: cartName, options, total: cartTotal }, index) => (
             <div key={index} className="mt-3 flex justify-between gap-3 border-t border-neutral-700 pt-3">
