@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import HeroCarousel from './HeroCarousel';
 import Link from 'next/link';
 import Menu from './Menu';
 import Favorites from './Favorites';
@@ -14,10 +14,7 @@ export default function Hero() {
   return (
     <>
     <main className="homepage">
-      <div className="hero">
-      <div className="hero-picture" aria-hidden="true">
-        <Image src="/images/bg-image.png" alt="" fill priority sizes="100vw" />
-      </div>
+      <HeroCarousel orderUrl={UBER_EATS_URL}>
       <header className="nav">
         <Link href="/" className="logo" aria-label="Bun&Patty home">
           <span className="logo-word">Bun<span>&amp;</span>Patty</span>
@@ -34,28 +31,7 @@ export default function Hero() {
         </div>
       </header>
 
-      <section className="copy">
-        <p className="kicker">FRESH <i /> TASTY <i /> LOCAL <b /></p>
-        <h1>
-          <span>The Ultimate</span>
-          <span><em>Burger</em> Haven</span>
-        </h1>
-        <p className="lead">
-          Welcome to our <strong>Burger Paradise</strong>, where every bite is a journey into flavor perfection!
-          Indulge in a symphony of premium ingredients, expertly crafted patties, and mouthwatering sauces.
-        </p>
-        <div className="cta">
-          <a href={UBER_EATS_URL} target="_blank" rel="noopener noreferrer" className="btn order-now">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 3l16 16M20 3L4 19M7 3v6M5 3v4a2 2 0 0 0 4 0V3"/></svg>
-            Order Now <span aria-hidden>→</span>
-          </a>
-          <Link href="#menu" className="viewmenu">
-            <span className="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span>
-            View Menu
-          </Link>
-        </div>
-      </section>
-      </div>
+      </HeroCarousel>
       <Favorites />
       <Menu />
       <About />

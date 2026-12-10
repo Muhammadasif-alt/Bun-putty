@@ -28,9 +28,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:360px){.site-footer-grid{grid-template-columns:minmax(0,1fr)}}
 
 .hero{position:relative;isolation:isolate;min-height:min(100svh,960px);overflow:hidden;padding:0 4vw 48px;
-  background:var(--home-surface,var(--bg));display:grid;grid-template-rows:auto 1fr;grid-template-areas:"nav" "copy"}
+  background:var(--home-surface,var(--bg));display:grid;grid-template-rows:auto 1fr auto;grid-template-areas:"nav" "copy" "controls"}
 .hero-picture{position:absolute;inset:0;z-index:-1}
 .hero-picture img{object-fit:cover;object-position:right center}
+.hero-slide{opacity:0;transition:opacity .35s ease}
+.hero-slide-active{opacity:1}
+.hero-controls{grid-area:controls;z-index:4;justify-self:center;display:flex;align-items:center;gap:.15rem;padding:.15rem .45rem;border-radius:999px;background:#101010cc}
+.hero-controls button{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%}
+.hero-dot::before{content:"";width:.66rem;height:.66rem;border:1px solid #fff;border-radius:50%;background:#ffffff24}
+.hero-dot[aria-pressed="true"]::before{border-color:var(--home-accent);background:var(--home-accent)}
+.hero-rotation span{font-size:.9rem;font-weight:800}
 .hero-picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.48) 27%,transparent 62%),linear-gradient(180deg,rgba(0,0,0,.56) 0%,transparent 22%)}
 
 .nav{grid-area:nav;display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,24px);padding:24px 0;z-index:5}
@@ -68,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .links a{padding:6px clamp(5px,1.3vw,12px)}
 }
 @media (max-width:700px){
-  .hero{min-height:0;padding:0 5vw;grid-template-rows:auto auto auto;grid-template-areas:"nav" "copy" "picture"}
+  .hero{min-height:0;padding:0 5vw 12px;grid-template-rows:auto auto auto auto;grid-template-areas:"nav" "copy" "picture" "controls"}
   .hero-picture{grid-area:picture;position:relative;inset:auto;width:auto;min-width:0;aspect-ratio:1672/941;margin:8px -5vw 0;align-self:start}
   .hero-picture img{object-fit:contain}
   .hero-picture::after{display:none}
