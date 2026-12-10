@@ -11,7 +11,6 @@ const slides = [
     finish: ' Haven',
     description: 'Fresh-ground AAA beef, smashed to order and served with your choice of side.',
     image: '/images/bg-image-1.png',
-    label: 'Smash burger and poutine',
   },
   {
     title: 'Golden &',
@@ -19,7 +18,6 @@ const slides = [
     finish: ' Chicken',
     description: 'Crispy chicken burgers fried to order. Go classic or spicy and pair yours with a side.',
     image: '/images/bg-image-2.png',
-    label: 'Crispy chicken burger and onion rings',
   },
   {
     title: 'Double Up',
@@ -27,7 +25,6 @@ const slides = [
     finish: ' Burgers',
     description: 'Stacked smash patties, melted cheese and house-cut fries. Add a side to any burger and get a free drink.',
     image: '/images/bg-image-3.png',
-    label: 'Double smash burger and fries',
   },
 ];
 
@@ -75,14 +72,6 @@ export default function HeroCarousel({ children, orderUrl }) {
           </Link>
         </div>
       </section>
-      <div className="hero-controls" role="group" aria-label="Hero slides">
-        {slides.map(({ image, label }, index) => (
-          <button key={image} className="hero-dot" type="button" aria-label={label} aria-pressed={index === selected} onClick={() => setSelected(index)} />
-        ))}
-        <button type="button" className="hero-rotation" aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} onClick={() => setPlaying(current => !current)}>
-          <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>
-        </button>
-      </div>
     </div>
   );
 }
