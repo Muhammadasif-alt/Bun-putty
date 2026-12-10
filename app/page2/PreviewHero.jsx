@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const features = [
   {
@@ -33,14 +33,29 @@ const features = [
 
 export default function PreviewHero() {
   const [selected, setSelected] = useState(1);
+  const [autoplay, setAutoplay] = useState(false);
   const feature = features[selected];
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPreference = () => setAutoplay(!motion.matches);
+    syncPreference();
+    motion.addEventListener('change', syncPreference);
+    return () => motion.removeEventListener('change', syncPreference);
+  }, []);
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const timer = window.setTimeout(() => setSelected(current => (current + 1) % features.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [autoplay, selected]);
 
   return (
     <section className="preview-hero-section preview-wrap" aria-labelledby="preview-title">
       <div className="preview-hero">
         <div className="preview-hero-copy">
           <p className="preview-eyebrow">ByWard Market · Ottawa</p>
-          <div aria-live="polite">
+          <div aria-live={autoplay ? 'off' : 'polite'}>
             <h1 id="preview-title">{feature.title}<br /><em>{feature.accent}</em></h1>
             <p className="preview-hero-description">{feature.description}</p>
           </div>
