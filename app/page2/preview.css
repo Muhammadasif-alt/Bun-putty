@@ -55,7 +55,11 @@
 .bun-preview .preview-card-body a:hover { text-decoration: underline; }
 
 .bun-preview .preview-about, .bun-preview .preview-visit { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.25rem, 5vw, 5rem); }
-.bun-preview .preview-about .preview-text-link { margin-top: 1.2rem; }
+.bun-preview .preview-chef-photo { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1; justify-self: center; }
+.bun-preview .preview-chef-photo img { object-fit: contain; }
+.bun-preview .preview-about-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; margin-block: 1.35rem; padding: 0; list-style: none; }
+.bun-preview .preview-about-features li { display: flex; align-items: center; gap: .55rem; font-weight: 750; }
+.bun-preview .preview-about-features li span { display: grid; place-items: center; flex: 0 0 1.75rem; height: 1.75rem; border-radius: 50%; background: #e3f1d0; color: var(--preview-green); }
 .bun-preview .preview-store-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: .45rem solid #e3edcf; border-radius: 1.65rem; }
 .bun-preview .preview-store-photo img { object-fit: cover; object-position: center 40%; }
 .bun-preview .preview-menu-banner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem; padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1.65rem; background: #e0efcb; }

@@ -46,14 +46,19 @@ export default function PreviewHome() {
         </div>
       </section>
       <section id="about" className="preview-section preview-wrap preview-about" aria-labelledby="preview-about-title">
-        <div className="preview-store-photo">
-          <Image src="/images/ChatGPT Image Dec 10, 2026, 04_47_58 PM.png" alt="Entrance to Bun & Patty in Ottawa" fill sizes="(max-width: 760px) 90vw, 48vw" />
+        <div className="preview-chef-photo">
+          <Image src="/images/about-chef.png" alt="Chef holding a plate of food" fill sizes="(max-width: 760px) 90vw, 48vw" />
         </div>
         <div>
           <p className="preview-eyebrow">About Bun &amp; Patty</p>
-          <h2 id="preview-about-title">Made fresh.<br /><em>Made to order.</em></h2>
+          <h2 id="preview-about-title">Fresh food.<br /><em>Made to order.</em></h2>
           <p>We grind our 100% AAA beef fresh daily and smash each patty on the griddle to order. Our crispy chicken and house-cut fries are cooked in refined peanut oil.</p>
-          <a href="#visit" className="preview-text-link">Visit us in ByWard Market →</a>
+          <ul className="preview-about-features">
+            {['100% AAA beef', 'Ground fresh daily', 'Smashed to order', 'Crispy chicken', 'House-cut fries', 'Dedicated fryers for fries'].map(feature => (
+              <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>
+            ))}
+          </ul>
+          <Link href="/page2/menu" className="preview-button">Explore the Menu <span aria-hidden="true">→</span></Link>
         </div>
       </section>
       <section className="preview-section preview-wrap" aria-labelledby="preview-menu-title">
