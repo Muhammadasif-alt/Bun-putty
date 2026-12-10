@@ -9,7 +9,7 @@ export default function VisitUs({ heading: Heading = 'h2' }) {
         <Heading id="visit-title" className="text-5xl leading-none font-black uppercase sm:text-7xl">Visit <span className="text-[#b1f000]">Us</span></Heading>
         <address className="mt-5 text-lg leading-relaxed not-italic sm:text-2xl">293 Dalhousie Street, Unit 101<br /><span className="text-neutral-300">Byward Market, Ottawa</span></address>
         <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Button asChild variant="orange"><a href={directionsUrl}>Get Directions</a></Button>
+          <Button asChild variant="green"><a href={directionsUrl}>Get Directions</a></Button>
           <a href="https://www.ubereats.com/" className="py-2 font-semibold text-[#b1f000] underline decoration-[#b1f000]/50 underline-offset-4 hover:decoration-[#b1f000]">Order on Uber Eats <span aria-hidden="true">↗</span></a>
         </div>
       </div>

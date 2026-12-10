@@ -2,122 +2,132 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { itemPhoto } from '../catalog';
 
 const addons = [['Extra Cheese', 100], ['Grilled Onions', 70]];
-const cents = price => Math.round(Number(price.slice(1)) * 100);
+const cents = price => price ? Math.round(Number(price.slice(1)) * 100) : 0;
 const money = amount => '$' + (amount / 100).toFixed(2);
+const panel = 'min-w-0 rounded-2xl border border-neutral-700 bg-[#191a14] p-4 sm:p-5';
+const row = 'flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 font-semibold hover:bg-white/5 has-checked:bg-[#353e14]';
 
-function DealOptions({ name, price, combo, sides, onAdd }) {
-  const [style, setStyle] = useState('Regular');
-  const [side, setSide] = useState(combo ? sides[0][0] : '');
-  const [extras, setExtras] = useState([]);
-  const sidePrice = sides.find(([option]) => option === side)?.[1];
-  const total = cents(price) + (sidePrice ? cents(sidePrice) : 0)
-    + addons.reduce((sum, [option, amount]) => sum + (extras.includes(option) ? amount : 0), 0);
+export default function CategoryItems({ items, categoryImage, combo, sides, initialItem }) {
+  const [selected, setSelected] = useState(initialItem);
+  const [choices, setChoices] = useState({});
+  const [cart, setCart] = useState([]);
+  const [name, price, image] = items[selected];
+  const customizable = combo || selected === 0;
+  const { style = 'Regular', side = combo ? sides[0][0] : '', extras = [] } = choices[selected] ?? {};
+  const sidePrice = customizable ? sides.find(([option]) => option === side)?.[1] : '';
+  const sideImage = sidePrice ? itemPhoto(side) : null;
+  const freeDrink = combo && Boolean(sidePrice);
+  const drinkImage = freeDrink ? itemPhoto('Canned Drink') : null;
+  const total = cents(price) + cents(sidePrice) + addons.reduce((sum, [option, amount]) => sum + (extras.includes(option) ? amount : 0), 0);
 
-  function submit(event) {
+  function updateChoice(change) {
+    setChoices(current => ({ ...current, [selected]: { ...current[selected], ...change } }));
+  }
+
+  function addItem(event) {
     event.preventDefault();
-    onAdd({ name, options: [combo && style, side, ...extras].filter(Boolean), total });
+    setCart(current => [...current, { name, options: [combo && style, customizable && side, ...extras].filter(Boolean), total }]);
   }
 
   return (
-    <form aria-label={`Options for ${name}`} onSubmit={submit} className="border-t border-neutral-800 p-4 sm:p-5">
-      <div className="grid gap-5 @md:grid-cols-2">
-        <div className="grid content-start gap-4">
-          {combo && (
-            <fieldset className="min-w-0 border-0 p-0">
-              <legend className="mb-2 font-bold">Style</legend>
-              <div className="grid grid-cols-2 gap-2">
-                {['Regular', 'Spicy'].map(option => (
-                  <label key={option} className="flex cursor-pointer items-center justify-center rounded-lg bg-neutral-800 px-2 py-2 text-sm font-semibold has-checked:bg-[#b1f000] has-checked:text-black has-focus-visible:outline-2 has-focus-visible:outline-[#b1f000]">
-                    <input type="radio" name="style" checked={style === option} onChange={() => setStyle(option)} className="sr-only" />
-                    {option}
+    <>
+      <div className="my-5 grid items-center gap-4 rounded-3xl bg-[radial-gradient(ellipse_at_center,#553215_0%,transparent_70%)] px-4 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,.48fr)]">
+        <figure className="min-w-0">
+          <div className={`mx-auto grid max-w-[780px] items-center gap-2 sm:gap-4 ${sideImage || drinkImage ? 'grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)]' : ''}`}>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#141310]">
+              <Image src={image ?? categoryImage} alt={image ? name : 'Category photo'} fill sizes={sideImage ? '(max-width: 767px) 65vw, 520px' : '(max-width: 767px) 90vw, 780px'} className={image ? 'object-cover' : 'object-contain'} />
+            </div>
+            {(sideImage || drinkImage) && <div className="grid gap-2">
+              {sideImage && (
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-[#181818]">
+                  <Image src={sideImage} alt={side} fill sizes="(max-width: 767px) 28vw, 230px" className="object-contain" />
+                </div>
+              )}
+              {drinkImage && (
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-[#181818]">
+                  <Image src={drinkImage} alt="Free canned drink" fill sizes="(max-width: 767px) 28vw, 230px" className="object-contain" />
+                </div>
+              )}
+            </div>}
+          </div>
+          <figcaption aria-live="polite" className="mt-3 text-center text-sm font-semibold text-neutral-200">
+            {name}{!image && ' · Category photo'}{sidePrice && ` + ${side}`}
+          </figcaption>
+        </figure>
+        {combo && <p className="mx-auto max-w-[24ch] rounded-2xl bg-[#c6f500] px-5 py-4 text-center text-xl leading-tight font-black text-black italic sm:text-3xl">Free drink with any burger + side</p>}
+      </div>
+
+      <form onSubmit={addItem}>
+        <div className="grid items-start gap-4 md:grid-cols-2">
+          <div className={panel}>
+            <fieldset className="min-w-0 border-0">
+              <legend className="mb-3 text-2xl font-black sm:text-3xl">{combo ? 'Choose your burger' : 'Choose your tenders or bowl'}</legend>
+              {items.map(([option, amount], index) => (
+                <label key={option} className={row}>
+                  <input type="radio" name="item" checked={selected === index} onChange={() => setSelected(index)} className="size-4 shrink-0 accent-[#c6f500]" />
+                  <span>{option}</span><span className="ml-auto shrink-0 tabular-nums">{amount}</span>
+                </label>
+              ))}
+            </fieldset>
+          </div>
+          {customizable && (
+            <div className={panel}>
+              <fieldset className="min-w-0 border-0">
+                <legend className="mb-3 text-2xl font-black sm:text-3xl">Choose your side</legend>
+                {[['', ''], ...sides].map(([option, amount]) => (
+                  <label key={option} className={row}>
+                    <input type="radio" name="side" checked={side === option} onChange={() => updateChoice({ side: option })} className="size-4 shrink-0 accent-[#c6f500]" />
+                    <span>{option || 'No side'}</span><span className="ml-auto tabular-nums">{amount}</span>
                   </label>
                 ))}
-              </div>
-            </fieldset>
+              </fieldset>
+            </div>
           )}
-          <fieldset className="min-w-0 border-0 p-0">
-            <legend className="mb-1 font-bold">Choose a side</legend>
-            {[['', ''], ...sides].map(([option, amount]) => (
-              <label key={option} className="flex cursor-pointer items-center gap-2 border-b border-neutral-800 py-2 text-sm last:border-0">
-                <input type="radio" name="side" checked={side === option} onChange={() => setSide(option)} className="accent-[#b1f000]" />
-                <span>{option || 'No side'}</span><span className="ml-auto tabular-nums text-neutral-300">{amount}</span>
-              </label>
-            ))}
-          </fieldset>
         </div>
-
-        <fieldset className="min-w-0 border-0 p-0">
-          <legend className="mb-1 font-bold">Extras <span className="text-sm font-normal text-neutral-400">· Optional</span></legend>
-          {addons.map(([option, amount]) => (
-            <label key={option} className="flex cursor-pointer items-center gap-2 border-b border-neutral-800 py-2 text-sm">
-              <input type="checkbox" checked={extras.includes(option)} onChange={event => setExtras(event.target.checked ? [...extras, option] : extras.filter(extra => extra !== option))} className="accent-[#b1f000]" />
-              <span>{option}</span><span className="ml-auto tabular-nums text-neutral-300">{money(amount)}</span>
-            </label>
-          ))}
-          {combo && side && <p className="mt-3 text-sm font-semibold text-[#b1f000]">Free drink included</p>}
-        </fieldset>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-800 pt-4">
-        <div aria-live="polite">
-          <p className="text-xs text-neutral-400">Total before tax</p>
-          <p className="text-xl font-black tabular-nums">{money(total)}</p>
-        </div>
-        <Button type="submit" variant="orange">Add to Cart</Button>
-      </div>
-    </form>
-  );
-}
-
-export default function CategoryItems({ items, image, combo, sides, featuredLayout }) {
-  const [cart, setCart] = useState([]);
-
-  function addItem(item) {
-    setCart(current => [...current, item]);
-  }
-
-  return (
-    <div>
-      <p role="status" className="sr-only">{cart.length} items in cart</p>
-      <ul className={`grid list-none gap-4 ${featuredLayout ? 'lg:grid-cols-3' : ''}`}>
-        {featuredLayout && (
-          <li role="presentation" className="flex items-center justify-center">
-            <div className="relative aspect-[3/2] w-full max-w-[560px]">
-              <Image src={image} alt="" fill priority sizes="(max-width: 1023px) min(90vw, 560px), 33vw" className="object-contain" />
+        {customizable && (
+          <details className="mt-4 rounded-2xl border border-neutral-700 bg-[#151515] px-4 py-3">
+            <summary className="cursor-pointer font-bold">{combo ? 'Style and extras' : 'Extras'} <span className="font-normal text-neutral-300">(optional)</span></summary>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {combo && <fieldset className="min-w-0 border-0"><legend className="font-bold">Style</legend>
+                {['Regular', 'Spicy'].map(option => (
+                  <label key={option} className={row}><input type="radio" name="style" checked={style === option} onChange={() => updateChoice({ style: option })} className="accent-[#c6f500]" />{option}</label>
+                ))}
+              </fieldset>}
+              <fieldset className="min-w-0 border-0"><legend className="font-bold">Extras</legend>
+                {addons.map(([option, amount]) => (
+                  <label key={option} className={row}><input type="checkbox" checked={extras.includes(option)} onChange={event => updateChoice({ extras: event.target.checked ? [...extras, option] : extras.filter(extra => extra !== option) })} className="accent-[#c6f500]" />
+                    <span>{option}</span><span className="ml-auto tabular-nums">{money(amount)}</span>
+                  </label>
+                ))}
+              </fieldset>
             </div>
-          </li>
+          </details>
         )}
-        {items.map(([name, price], index) => (
-          <li key={name} className={`@container flex min-w-0 flex-col rounded-2xl border border-neutral-700 bg-[#101010] ${featuredLayout && index === 0 ? 'lg:col-span-2' : ''}`}>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:px-4">
-              <div className="relative hidden h-14 w-20 shrink-0 sm:block"><Image src={image} alt="" fill sizes="80px" className="object-contain" /></div>
-              <h2 className="min-w-0 flex-1 text-lg leading-tight font-black sm:text-xl">
-                {name === 'Veggie burger (Beyond Meat)' ? <>Veggie Burger <span className="block text-sm font-medium text-neutral-300">Beyond Meat</span></> : name.endsWith(' (kids)') ? <>{name.replace(' (kids)', '')}<span className="block text-sm font-medium text-neutral-300">Kids Menu</span></> : name}
-              </h2>
-              <span className="font-black text-[#b1f000] sm:text-xl">{price}</span>
-              {!combo && index > 0 && (
-                <Button type="button" variant="orange" aria-label={`Add ${name} to cart`} onClick={() => addItem({ name, options: [], total: cents(price) })}>Add +</Button>
-              )}
-            </div>
-            {(combo || index === 0) && <DealOptions name={name} price={price} combo={combo} sides={sides} onAdd={addItem} />}
-          </li>
-        ))}
-      </ul>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#c6f500] bg-[#151710] p-4 sm:px-6">
+          {freeDrink && <p className="font-black text-[#c6f500] sm:text-2xl">Free drink included</p>}
+          <div aria-live="polite">
+            <p className="text-sm text-neutral-300">Total before tax</p>
+            <p className="text-3xl leading-tight font-black tabular-nums sm:text-4xl">{money(total)}</p>
+          </div>
+          <button type="submit" className="min-h-12 w-full rounded-xl bg-[#c6f500] px-5 py-2 text-lg font-black text-black hover:bg-[#d8ff40] sm:w-auto sm:min-w-40">Add to Cart</button>
+        </div>
+      </form>
 
+      <p role="status" className="sr-only">{cart.length} items in cart</p>
       {cart.length > 0 && (
-        <section className="mt-5 rounded-2xl border border-neutral-700 bg-[#101010] p-4" aria-label="Cart">
-          <h2 className="text-lg font-bold">Cart · {cart.length} {cart.length === 1 ? 'item' : 'items'}</h2>
-          {cart.map(({ name, options, total }, index) => (
+        <section className="mt-5 rounded-2xl border border-neutral-700 bg-[#151515] p-4" aria-label="Cart">
+          <h2 className="text-xl font-black">Cart · {cart.length} {cart.length === 1 ? 'item' : 'items'}</h2>
+          {cart.map(({ name: cartName, options, total: cartTotal }, index) => (
             <div key={index} className="mt-3 flex justify-between gap-3 border-t border-neutral-700 pt-3">
-              <div><p>{name} · {money(total)}</p>{options.length > 0 && <p className="text-sm text-neutral-300">{options.join(' · ')}</p>}</div>
-              <button type="button" onClick={() => setCart(current => current.filter((_, position) => position !== index))}>Remove</button>
+              <div><p>{cartName} · {money(cartTotal)}</p>{options.length > 0 && <p className="text-sm text-neutral-300">{options.join(' · ')}</p>}</div>
+              <button type="button" className="font-semibold text-[#c6f500] hover:underline" onClick={() => setCart(current => current.filter((_, position) => position !== index))}>Remove</button>
             </div>
           ))}
         </section>
       )}
-    </div>
+    </>
   );
 }

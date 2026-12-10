@@ -10,7 +10,7 @@ const buttonVariants = cva(
         dark: 'border-[#111] bg-[#111] text-white hover:bg-[#333]',
         outline: 'border-[#111] text-[#111] hover:bg-black/10',
         accent: 'border-[#8dc63f] bg-[#8dc63f] text-[#111] hover:bg-[#a3d55c]',
-        orange: 'min-w-40 border-[#f2650c] bg-[#f2650c] text-black hover:bg-[#ff873d]',
+        green: 'min-w-40 border-[#8dc63f] bg-[#8dc63f] text-black hover:bg-[#a3d55c]',
       },
     },
     defaultVariants: { variant: 'default' },
