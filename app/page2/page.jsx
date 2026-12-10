@@ -15,22 +15,24 @@ export default function PreviewHome() {
       <PreviewHero />
       <Favorites light />
       <section id="deals" className="preview-section preview-wrap" aria-labelledby="preview-deals-title">
-        <div className="preview-section-head">
-          <h2 id="preview-deals-title">Build your <em>deal.</em></h2>
-          <p>Free drink with any burger and side.</p>
+        <div className="preview-deals-heading">
+          <h2 id="preview-deals-title">Build your deal.</h2>
+          <p>Get a free drink with any burger + side.</p>
         </div>
         <div className="preview-deal-grid">
-          {previewCategories.slice(0, 3).map(([title, slug], index) => (
-            <Link key={slug} href={`/page2/deals/${slug}`} className="preview-deal-card" aria-label={`View ${title} deal`}>
-              <div className="preview-deal-photo">
-                <Image src={`/images/ChatGPT Image Dec 9, 2026, ${dealPhotos[index]} PM.png`} alt="" fill sizes="(max-width: 540px) 90vw, 33vw" />
-              </div>
-              <div className="preview-deal-copy">
+          {previewCategories.slice(0, 3).map(([title, slug], index) => {
+            const burgerDeal = index < 2;
+            const action = burgerDeal ? 'View Deal' : 'View Menu';
+            return (
+              <Link key={slug} href={burgerDeal ? `/page2/deals/${slug}` : `/page2/menu#${slug}`} className="preview-deal-card" aria-label={`${action}: ${title}`}>
                 <h3>{title}</h3>
-                <span className="preview-button">View Deal <span aria-hidden="true">→</span></span>
-              </div>
-            </Link>
-          ))}
+                <div className="preview-deal-photo">
+                  <Image src={`/images/ChatGPT Image Dec 9, 2026, ${dealPhotos[index]} PM.png`} alt="" fill sizes="(max-width: 540px) 90vw, 33vw" />
+                </div>
+                <span className={`preview-deal-cta${burgerDeal ? '' : ' preview-deal-cta-outline'}`}>{action} <span aria-hidden="true">→</span></span>
+              </Link>
+            );
+          })}
         </div>
       </section>
       <section id="about" className="preview-about-section" aria-labelledby="preview-about-title">
