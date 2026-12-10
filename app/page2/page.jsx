@@ -1,8 +1,9 @@
-﻿import Image from 'next/image';
+import Image from 'next/image';
 import Link from 'next/link';
 import { directionsUrl } from '../LocationMap';
 import Reviews from '../Reviews';
-import { itemPhoto } from '../menu/catalog';
+import chefPhoto from '../../public/images/about-chef.png';
+import PreviewHero from './PreviewHero';
 import { CategoryLinks, PreviewCard, previewCategories } from './catalog';
 
 const favorites = [
@@ -15,23 +16,7 @@ const favorites = [
 export default function PreviewHome() {
   return (
     <main>
-      <section className="preview-hero preview-wrap" aria-labelledby="preview-title">
-        <div className="preview-hero-copy">
-          <p className="preview-eyebrow">ByWard Market · Ottawa</p>
-          <h1 id="preview-title">Smashed fresh.<br /><em>Served crispy.</em></h1>
-          <p>Smash burgers, crispy chicken burgers and house-cut fries, made to order at Bun &amp; Patty.</p>
-          <div className="preview-actions">
-            <Link href="/page2/menu" className="preview-button">Explore the Menu <span aria-hidden="true">→</span></Link>
-            <a href="#visit" className="preview-button preview-outline">Find Us</a>
-          </div>
-        </div>
-        <div className="preview-hero-visual">
-          <div className="preview-hero-image">
-            <Image src={itemPhoto('Crispy chicken')} alt="Bun & Patty crispy chicken burger" fill priority sizes="(max-width: 760px) 90vw, 48vw" />
-          </div>
-          <CategoryLinks className="preview-hero-links" categories={previewCategories.slice(0, 3)} />
-        </div>
-      </section>
+      <PreviewHero />
       <section className="preview-section preview-wrap" aria-labelledby="popular-title">
         <div className="preview-section-head">
           <h2 id="popular-title">Popular <em>picks.</em></h2>
@@ -45,9 +30,10 @@ export default function PreviewHome() {
           })}
         </div>
       </section>
-      <section id="about" className="preview-section preview-wrap preview-about" aria-labelledby="preview-about-title">
+      <section id="about" className="preview-about-section" aria-labelledby="preview-about-title">
+        <div className="preview-section preview-wrap preview-about">
         <div className="preview-chef-photo">
-          <Image src="/images/about-chef.png" alt="Chef holding a plate of food" fill sizes="(max-width: 760px) 90vw, 48vw" />
+          <Image src={chefPhoto} alt="Chef holding a plate of food" unoptimized />
         </div>
         <div>
           <p className="preview-eyebrow">About Bun &amp; Patty</p>
@@ -59,6 +45,7 @@ export default function PreviewHome() {
             ))}
           </ul>
           <Link href="/page2/menu" className="preview-button">Explore the Menu <span aria-hidden="true">→</span></Link>
+        </div>
         </div>
       </section>
       <section className="preview-section preview-wrap" aria-labelledby="preview-menu-title">
