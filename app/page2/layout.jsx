@@ -1,4 +1,5 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
+import SiteFooter from '../SiteFooter';
 import './preview.css';
 
 export const metadata = {
@@ -22,13 +23,7 @@ export default function PreviewLayout({ children }) {
         </div>
       </header>
       {children}
-      <footer className="preview-footer">
-        <div className="preview-wrap">
-          <Link href="/page2" className="preview-brand">Bun <span>&amp;</span> Patty</Link>
-          <p>293 Dalhousie Street, Unit 101 · Ottawa</p>
-          <a href="https://www.instagram.com/bunandpattycanada/">Instagram ↗</a>
-        </div>
-      </footer>
+      <SiteFooter light />
     </div>
   );
 }

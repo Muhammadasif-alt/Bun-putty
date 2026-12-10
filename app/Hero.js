@@ -5,6 +5,7 @@ import Favorites from './Favorites';
 import About from './About';
 import Reviews from './Reviews';
 import VisitUs from './VisitUs';
+import SiteFooter from './SiteFooter';
 
 const NAV = ['Home', 'Menu', 'Locations', 'About Us', 'Contact'];
 const UBER_EATS_URL = 'https://www.ubereats.com/'; // apna Bun&Patty UberEats link lagao
@@ -61,14 +62,7 @@ export default function Hero() {
       <Reviews />
       <VisitUs />
     </main>
-    <footer className="home-footer text-sm text-neutral-300">
-      <div className="mx-auto flex max-w-[1376px] flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <span>© 2026 Bun &amp; Patty</span>
-        <a href="https://www.instagram.com/bunandpattycanada/#" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#b1f000] hover:underline">
-          Instagram · @bunandpattycanada
-        </a>
-      </div>
-    </footer>
+    <SiteFooter />
     </>
   );
 }

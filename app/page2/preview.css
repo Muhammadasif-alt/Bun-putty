@@ -89,9 +89,6 @@
 .bun-preview .preview-reviews #reviews h2 span, .bun-preview .preview-reviews #reviews p span[aria-hidden] { color: var(--preview-green); }
 .bun-preview .preview-reviews #reviews article { background: #fff; border-color: var(--preview-line); box-shadow: 0 .5rem 1.4rem #1d30110a; }
 .bun-preview .preview-reviews #reviews blockquote span { color: var(--preview-green); }
-.bun-preview .preview-footer { margin-top: 2rem; background: #244629; color: #f2f8e9; }
-.bun-preview .preview-footer .preview-wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; padding-block: 1.65rem; }
-.bun-preview .preview-footer .preview-brand span { color: var(--preview-lime); }
 .bun-preview .preview-menu-page { padding-block: 2rem 3rem; }
 .bun-preview .preview-menu-title { padding-block: 1.5rem; }
 .bun-preview .preview-menu-title > p:last-child { margin-top: .75rem; font-size: 1.12rem; }
