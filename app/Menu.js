@@ -9,7 +9,7 @@ const deals = [
   { title: 'Tenders & Loaded Bowls', photo: '07_37_24', anchor: 'tenders-bowls' },
 ];
 
-export default function Menu() {
+export default function Menu({ fullMenuHref = '/menu', categoryHrefPrefix = '/menu/' }) {
   return (
     <section id="menu" aria-labelledby="menu-title">
       <div className="mx-auto max-w-[1440px]">
@@ -27,7 +27,7 @@ export default function Menu() {
                 {combo && <p className="mt-3 text-sm text-[#ede0c9]">Buy any burger + side and get a <strong className="text-[#c6f500]">free drink</strong>.</p>}
                 <div className="mt-auto w-full max-w-[240px] pt-5">
                   <Button asChild variant="green">
-                    <Link href={`/menu/${anchor}`} aria-label={`View ${title} menu`} className="w-full gap-3 !border-[#c6f500] !bg-[#c6f500] hover:!bg-[#d8ff40]">View Menu <span aria-hidden="true">→</span></Link>
+                    <Link href={`${categoryHrefPrefix}${anchor}`} aria-label={`View ${title} menu`} className="w-full gap-3 !border-[#c6f500] !bg-[#c6f500] hover:!bg-[#d8ff40]">View Menu <span aria-hidden="true">→</span></Link>
                   </Button>
                 </div>
               </div>
@@ -35,7 +35,7 @@ export default function Menu() {
           ))}
         </div>
         <div className="mt-7 text-center">
-          <Button asChild variant="accent"><Link href="/menu">View Full Menu</Link></Button>
+          <Button asChild variant="accent"><Link href={fullMenuHref}>View Full Menu</Link></Button>
         </div>
       </div>
     </section>

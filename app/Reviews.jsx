@@ -74,7 +74,7 @@ function ReviewCard({ review }) {
   );
 }
 
-export default async function Reviews() {
+export default async function Reviews({ gridClassName = 'mt-8 columns-1 gap-5 text-left sm:columns-2 lg:columns-3' } = {}) {
   const place = await getGoogleReviews();
   const showSamples = !process.env.GOOGLE_PLACES_API_KEY || !process.env.GOOGLE_PLACES_PLACE_ID;
   const reviews = showSamples ? sampleReviews : (place?.reviews ?? []);
@@ -86,7 +86,7 @@ export default async function Reviews() {
         {place?.rating != null && <p className="mt-3 font-semibold text-neutral-300">{place.rating.toFixed(1)} out of 5 · {place.userRatingCount} reviews</p>}
         {showSamples && <p className="mt-3 text-sm text-neutral-300">Design preview · Sample reviews and portraits</p>}
         {reviews.length === 0 && <p className="mt-4 text-neutral-300">See what guests are saying about Bun &amp; Patty on Google Maps.</p>}
-        <div className="mt-8 columns-1 gap-5 text-left sm:columns-2 lg:columns-3">
+        <div className={gridClassName}>
           {reviews.map((review) => (
             <div key={review.name} className="group mb-5 break-inside-avoid">
               <ReviewCard review={review} />

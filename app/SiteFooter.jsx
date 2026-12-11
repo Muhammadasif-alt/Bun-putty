@@ -1,12 +1,11 @@
 ﻿import Link from 'next/link';
 import { directionsUrl } from './LocationMap';
 
-export default function SiteFooter({ light = false }) {
-  const home = light ? '/page2' : '/';
+export default function SiteFooter({ light = false, home = light ? '/page2' : '/' }) {
   const pages = [
     ['Home', home],
-    ['Full Menu', light ? '/page2/menu' : '/menu'],
-    ...(light ? [['Deals', '/page2#deals']] : []),
+    ['Full Menu', home === '/' ? '/menu' : `${home}/menu`],
+    ...(home === '/page2' ? [['Deals', '/page2#deals']] : []),
     ['About Us', `${home}#about`],
     ['Reviews', `${home}#reviews`],
     ['Visit Us', `${home}#visit`],
